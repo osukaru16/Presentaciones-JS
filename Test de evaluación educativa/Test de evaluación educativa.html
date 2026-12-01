@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test de evaluación educativa</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Literata:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#edf1f7;--panel:#fff;--ink:#17203d;--mute:#5a6585;--line:#d3daea;--acc:#3a4fd6;--ok:#1f8a5b;--okbg:#dff3e9;--bad:#c2433b;--badbg:#fae3e1;
+--hd:'Bricolage Grotesque',system-ui,sans-serif;--bd:'Literata',Georgia,serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111628;--panel:#1b2340;--ink:#eef1fb;--mute:#a3adcc;--line:#2e3960;--acc:#f2c94c;--ok:#4fd39a;--okbg:#17392f;--bad:#ff7a70;--badbg:#42222a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111628;--panel:#1b2340;--ink:#eef1fb;--mute:#a3adcc;--line:#2e3960;--acc:#f2c94c;--ok:#4fd39a;--okbg:#17392f;--bad:#ff7a70;--badbg:#42222a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.5 var(--bd);display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;font-family:var(--hd)}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ic{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:6px 14px;font-family:var(--hd);font-weight:500}
+.bar{height:5px;background:var(--line)}.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+main{flex:1;overflow-y:auto;padding:20px}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2{font-family:var(--hd);line-height:1.15;margin:0 0 .6em}h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800}h2{font-size:clamp(1.25rem,3.4vw,1.7rem);font-weight:700}
+.mute{color:var(--mute)}
+.op{display:flex;gap:12px;width:100%;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.op b{font-family:var(--hd);min-width:1.3em}
+.op:hover:not(:disabled){border-color:var(--acc)}
+.op[aria-pressed=true]{border-color:var(--acc)}
+.op.ok{border-color:var(--ok);background:var(--okbg)}.op.ko{border-color:var(--bad);background:var(--badbg)}
+.op:disabled{cursor:default;color:inherit}
+.fb{border-radius:10px;padding:12px 16px;margin:14px 0;font-family:var(--hd);font-weight:700}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.ko{background:var(--badbg);color:var(--bad)}
+.btn{background:var(--acc);color:var(--bg);border:0;border-radius:10px;padding:12px 22px;font-family:var(--hd);font-weight:700}
+.btn:disabled{opacity:.4;cursor:default}
+.big{font:800 3.4rem/1 var(--hd);color:var(--acc)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media (max-width:560px){body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><b>Test de evaluación</b><span class="mute" id="cnt"></span><button class="ic" id="theme" aria-label="Cambiar entre modo día y noche"></button></header>
+<div class="bar"><i id="prog"></i></div>
+<main><div class="wrap" id="app"></div></main>
+
+<script type="application/json" id="datos">
+{"titulo":"Test de evaluación educativa","preguntas":[
+{"p":"¿Cuál de las siguientes se corresponde con la definición de “proceso complejo de interpretación para emitir un juicio de valor”?","o":["Medir","Calificar","Evaluar","Ninguna de las anteriores"],"c":[2]},
+{"p":"¿Cuáles de las siguientes características son propias de la evaluación?","o":["Flexible","Sistemática","Contextualizada","Las respuestas anteriores son correctas"],"c":[3]},
+{"p":"¿Qué tipo de evaluación es entendida como proceso continuo que acompaña el aprendizaje para guiar y mejorar?","o":["Evaluación Formativa","Evaluación Sumativa","Heteroevaluación","Coevaluación"],"c":[0]},
+{"p":"¿Asignar una calificación numérica o un juicio de valor aprobado/suspendido se corresponde con…?","o":["Medir","Calificar","Puntuar","Programar"],"c":[1]},
+{"p":"¿En qué fase de la evaluación deben marcarse los objetivos e indicadores?","o":["Análisis","Recogida","Diseño","Origen"],"c":[3]},
+{"p":"¿Cuál de las siguientes son consideradas técnicas cuantitativas?","o":["Cuestionarios","Entrevistas","Tests estandarizados","Las opciones a) y c) son correctas"],"c":[3]},
+{"p":"¿Cuáles de las siguientes son consideradas técnicas cualitativas? (Marca dos opciones)","o":["Cuestionarios","Grupos focales","Entrevistas","Tests estandarizados"],"c":[1,2]},
+{"p":"¿A qué fase corresponde el hecho de “dar significado con criterios pedagógicos”?","o":["Elaborar","Analizar","Interpretar","Comunicar"],"c":[2]},
+{"p":"¿A qué tipología pertenece el siguiente hecho: revisión de la coherencia interna del proyecto antes de aprobarlo?","o":["Contexto","Diseño","Proceso","Resultado"],"c":[1]},
+{"p":"¿A qué tipología de evaluación pertenece el siguiente hecho: análisis de las calificaciones obtenidas a final de curso por los estudiantes?","o":["Contexto","Diseño","Proceso","Resultado"],"c":[3]},
+{"p":"¿Qué tipo de evaluación tiene como objetivo diagnosticar a partir de la pregunta “¿qué problema existe y a quién afecta?”?","o":["Contexto","Diseño","Proceso","Resultados"],"c":[0]},
+{"p":"La evaluación del proceso, ¿qué objetivo persigue?","o":["Diagnosticar","Validar","Monitorizar","Medir impacto"],"c":[2]},
+{"p":"La evaluación de diseño, ¿qué objetivo persigue?","o":["Diagnosticar","Validar","Monitorizar","Medir impacto"],"c":[1]},
+{"p":"¿Qué tipo de evaluación es infalible y sirve tomemos la decisión que tomemos?","o":["Evaluación del diseño","Evaluación del progreso","Heteroevaluación","Depende siempre del tipo de decisión que vayamos a tomar. Ninguna es infalible"],"c":[3]},
+{"p":"¿Qué tipo de evaluación examina la calidad del proceso evaluativo?","o":["Metaevaluación","Heteroevaluación","Coevaluación","Evaluación de la calidad"],"c":[0]},
+{"p":"La autoevaluación sirve principalmente para…","o":["Que el alumnado tenga menos trabajo","Que el alumnado tenga mejores resultados","Que el alumnado autorregule su aprendizaje","Corregir los trabajos de los compañeros"],"c":[2]},
+{"p":"¿Cuál de las siguientes afirmaciones sobre coevaluación NO es correcta?","o":["En la coevaluación el alumnado se involucra en la evaluación de sus propios compañeros","Antes de llevarla a cabo es importante que se haya trabajado con el alumnado el sentido y el objetivo de esta coevaluación","Es especialmente útil para resultados finales y/o oficiales","Se deben aportar estrategias al alumnado para dar un buen “feedback”"],"c":[2]},
+{"p":"¿Cuál de las siguientes afirmaciones sobre coevaluación NO es correcta?","o":["Refuerza el trabajo en equipo","Desarrolla competencias blandas (skills)","Desarrolla la visión crítica","Hace que las calificaciones sean más altas"],"c":[3]},
+{"p":"¿Cuál de los siguientes instrumentos de evaluación sería el menos apropiado para una autoevaluación?","o":["Rúbrica","Prueba escrita","Check-list","Diario de aprendizaje"],"c":[1]},
+{"p":"¿Qué nombre recibe el tipo de evaluación llevada a cabo por un agente evaluador de estatus diferente?","o":["Autoevaluación","Coevaluación","Heteroevaluación","Homoevaluación"],"c":[2]},
+{"p":"Antes de organizar un curso de refuerzo, el equipo docente pregunta en qué tareas encuentra más dificultades el alumnado. ¿Qué tipo de evaluación realiza?","o":["Diseño","Resultados","Contexto y necesidades","Proceso"],"c":[2]},
+{"p":"¿Qué pregunta corresponde a una evaluación del diseño?","o":["¿Las actividades y los recursos previstos permiten alcanzar los objetivos?","¿Qué porcentaje alcanzó el objetivo al finalizar?","¿Qué cambios se hicieron durante las sesiones?","¿Qué personas participaron realmente?"],"c":[0]},
+{"p":"Durante un taller se revisan los registros de asistencia para ajustar el horario de las sesiones que quedan. ¿Qué tipo de evaluación se realiza?","o":["Resultados","Diseño","Contexto","Proceso"],"c":[3]},
+{"p":"Al acabar un curso de ofimática, se pide al alumnado que elabore una hoja de cálculo para comprobar si alcanzó el objetivo previsto. ¿Qué evaluación se está realizando?","o":["Contexto","Resultados","Diseño","Evaluabilidad"],"c":[1]},
+{"p":"¿Qué se comprueba al valorar la equidad de los resultados de una actividad?","o":["Si se respetó el calendario","Si hubo diferencias en los resultados entre grupos de alumnado","Si el presupuesto inicial estaba completo","Si las instrucciones del cuestionario eran claras"],"c":[1]},
+{"p":"Un equipo detecta antes de iniciar un curso que los objetivos son claros, pero las actividades previstas apenas permiten practicarlos. ¿Qué decisión se desprende de la evaluación del diseño?","o":["Aumentar el número de plazas","Esperar a las calificaciones finales","Revisar el perfil de las personas matriculadas","Rediseñar las actividades para que permitan practicar esos objetivos"],"c":[3]},
+{"p":"¿Qué información resulta más útil para comprobar si un taller se está aplicando como estaba previsto?","o":["El registro de las actividades realizadas en cada sesión","Las necesidades recogidas antes de diseñarlo","El presupuesto previsto en la propuesta","La nota media de la prueba final"],"c":[0]},
+{"p":"Un taller se aplicó según lo previsto, pero pocos participantes alcanzaron el objetivo. ¿Qué información permite afirmarlo?","o":["Solo la asistencia","Solo los resultados finales","Los registros de ejecución y las evidencias del aprendizaje final","El presupuesto y el número de plazas"],"c":[2]},
+{"p":"Un plan lector mejora las notas, pero no aumenta el gusto por la lectura. Si se pretendía alcanzar ambos objetivos, ¿cómo deben interpretarse los resultados?","o":["Se han cumplido ambos objetivos","Solo se ha alcanzado el objetivo referido a las calificaciones","No se ha alcanzado ningún objetivo","La mejora de las notas permite deducir que aumentó el gusto por leer"],"c":[1]},
+{"p":"¿Cuál es la finalidad principal de la evaluación diagnóstica?","o":["Certificar lo aprendido al final","Comprobar el coste del programa","Revisar la calidad de un informe ya elaborado","Conocer la situación de partida para orientar la intervención"],"c":[3]},
+{"p":"El docente revisa un borrador, explica qué debe mejorar y permite entregar una segunda versión. ¿Qué finalidad tiene la evaluación?","o":["Formativa","Sumativa","Económica","De cobertura"],"c":[0]},
+{"p":"Al finalizar un módulo, una prueba permite certificar el nivel alcanzado. ¿Qué finalidad tiene esa evaluación?","o":["Diagnóstica","Formativa","Sumativa","De evaluabilidad"],"c":[2]},
+{"p":"Si se quiere decidir qué ajustar en un programa que sigue en marcha, ¿qué evaluación aporta información más directamente?","o":["La económica","La de resultados al cierre","La del diseño inicial","La del proceso"],"c":[3]},
+{"p":"¿Qué conjunto recoge las cuatro modalidades principales según el objeto de evaluación?","o":["Contexto, diseño, proceso y resultados","Contexto, proceso, cobertura y metaevaluación","Diseño, resultados, evaluabilidad y evaluación económica","Proceso, cobertura, evaluación económica y metaevaluación"],"c":[0]},
+{"p":"¿Cómo se clasifica la evaluación económica en el esquema de modalidades estudiado?","o":["Principal, como la evaluación de resultados","Complementaria, también denominada secundaria","Principal, como la evaluación del diseño","Principal, como la evaluación del proceso"],"c":[1]},
+{"p":"¿Cómo se clasifica el análisis de evaluabilidad en el esquema estudiado?","o":["Es una modalidad principal equivalente al contexto","Es una modalidad principal equivalente al diseño","Es una modalidad complementaria o secundaria","Es una modalidad principal equivalente a los resultados"],"c":[2]},
+{"p":"¿Cuál de las siguientes es una modalidad complementaria en la clasificación estudiada?","o":["Contexto y necesidades","Diseño","Proceso","Cobertura"],"c":[3]},
+{"p":"¿Qué quiere saber un centro cuando evalúa la cobertura de un taller?","o":["Si el taller está llegando al alumnado al que iba dirigido","Si los participantes aprendieron lo previsto","Si el coste por alumno fue razonable","Si el informe de evaluación es fiable"],"c":[0]},
+{"p":"Se ofrece un taller a quienes tienen más dificultades de expresión oral, pero muy pocos de ellos consiguen inscribirse. ¿Qué problema se detecta?","o":["Sobrecobertura","Infracobertura","Desviación del presupuesto","Baja fiabilidad de la prueba"],"c":[1]},
+{"p":"En un taller reservado a alumnado de primer curso se admiten varios alumnos de segundo que no pertenecen al grupo destinatario. ¿Qué situación ilustra?","o":["Infracobertura","Ajuste del diseño","Sobrecobertura","Evaluación de resultados"],"c":[2]},
+{"p":"¿Qué se comprueba al analizar la evaluabilidad de un proyecto?","o":["Cuánto cuesta lograr cada resultado","Si han participado las personas destinatarias","Si se alcanzaron todos los objetivos","Si hay objetivos claros, suficiente implementación y datos, acceso y tiempo para evaluar"],"c":[3]},
+{"p":"Un centro quiere medir cuánto mejoró el alumnado con un taller, pero solo dispone de datos del final. ¿Qué medida facilitaría responder a esa pregunta en la siguiente edición?","o":["Recoger datos equivalentes antes de empezar","Aumentar el número de preguntas de satisfacción","Reducir el tiempo dedicado a la evaluación","Sustituir la medida de aprendizaje por un recuento de asistentes"],"c":[0]},
+{"p":"¿Qué pregunta responde principalmente la evaluación económica?","o":["¿El informe responde al encargo inicial?","¿Qué relación hay entre lo que cuesta el programa y lo que consigue?","¿A qué alumnado debía dirigirse el programa?","¿Se respetó la planificación de las sesiones?"],"c":[1]},
+{"p":"Un centro calcula cuántos euros ha invertido por cada participante que supera una simulación. ¿Qué análisis realiza?","o":["Coste-beneficio","Coste-utilidad","Coste-eficacia","Cobertura"],"c":[2]},
+{"p":"¿Qué se compara en un análisis de coste-beneficio?","o":["El coste y el número de asistentes","El coste y el número de personas que alcanzan el objetivo","El coste y la utilidad percibida por los participantes","El coste y los beneficios expresados en dinero"],"c":[3]},
+{"p":"¿Qué examina la metaevaluación?","o":["La calidad de la propia evaluación y la solidez de sus conclusiones","El grado en que el alumnado alcanza los objetivos del taller","La relación entre el coste del taller y sus resultados","La proporción de destinatarios que consiguen una plaza"],"c":[0]},
+{"p":"Un informe dice que el alumnado aprendió porque valoró bien el curso en una encuesta. ¿Qué sugeriría una metaevaluación?","o":["Dar por demostrado el aprendizaje","Completar la encuesta con evidencias directas de aprendizaje","Cambiar el horario de las sesiones","Recalcular el coste por participante"],"c":[1]},
+{"p":"¿Cuál de estas preguntas es propia de una metaevaluación?","o":["¿A qué alumnado debemos ofrecer el curso?","¿Cuántas sesiones se realizaron?","¿Las evidencias justifican las conclusiones del informe?","¿Cuántos alumnos alcanzaron la meta del curso?"],"c":[2]},
+{"p":"¿Qué dato responde mejor a una pregunta de evaluación cuantitativa?","o":["El relato de una alumna sobre sus dificultades","Una descripción de cómo se organiza un grupo","Una entrevista sobre el clima del taller","El porcentaje de participantes que supera una prueba práctica"],"c":[3]},
+{"p":"¿Qué evidencia resulta más adecuada para comprender por qué parte del grupo se sintió incómoda durante una simulación?","o":["Entrevistas abiertas con el alumnado","El número de sillas en el aula","El porcentaje de asistencia","El coste total del taller"],"c":[0]},
+{"p":"Si el objetivo es realizar correctamente una entrevista simulada, ¿qué evidencia permite comprobar mejor el logro?","o":["Una encuesta sobre si gustó el taller","La observación de la entrevista con criterios definidos","El número de sesiones impartidas","La lista de personas matriculadas"],"c":[1]},
+{"p":"¿Qué criterio debe orientar la elección del tipo de evaluación?","o":["Dar prioridad al instrumento ya disponible","Usar siempre el mismo calendario de recogida","Partir de la pregunta que hay que responder y de la decisión que se quiere tomar","Elegir la modalidad que permita recoger más datos"],"c":[2]}
+]}
+</script>
+
+<script>
+const D=JSON.parse(document.getElementById('datos').textContent),$=s=>document.querySelector(s),app=$('#app');
+const root=document.documentElement,tb=$('#theme'),L='ABCD';
+function setTheme(t){root.dataset.theme=t;tb.textContent=t==='dark'?'☀ Modo día':'☾ Modo noche';try{localStorage.setItem('tema',t)}catch(e){}}
+let sv=null;try{sv=localStorage.getItem('tema')}catch(e){}
+setTheme(sv||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+tb.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
+
+let order,i,score,fails;
+const shuffle=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+const prog=()=>{$('#prog').style.width=(i/order.length*100)+'%';$('#cnt').textContent=i<order.length?`${i+1} / ${order.length} · aciertos: ${score}`:''};
+
+function start(){order=shuffle(D.preguntas);i=0;score=0;fails=[];
+ app.innerHTML=`<h1>${D.titulo}</h1><p class="mute">${order.length} preguntas en orden aleatorio. Algunas tienen una respuesta y otras varias: te lo indica el enunciado. Tras responder verás si está bien o mal y pasarás a la siguiente.</p><button class="btn" id="go">Empezar</button>`;
+ $('#go').onclick=show;prog()}
+
+function show(){
+ if(i>=order.length)return end();
+ const q=order[i],multi=q.c.length>1,sel=new Set();prog();
+ app.innerHTML=`<h2>${q.p}</h2>${multi?'<p class="mute">Selecciona varias opciones y pulsa Comprobar.</p>':''}<div id="ops">${q.o.map((t,k)=>`<button class="op" data-k="${k}" aria-pressed="false"><b>${L[k]})</b><span>${t}</span></button>`).join('')}</div><div id="fb"></div><div id="act">${multi?'<button class="btn" id="chk" disabled>Comprobar</button>':''}</div>`;
+ const ops=[...document.querySelectorAll('.op')];
+ function answer(){
+  const good=same([...sel],q.c);if(good)score++;else fails.push({q,sel:[...sel]});
+  ops.forEach((b,k)=>{b.disabled=true;if(q.c.includes(k))b.classList.add('ok');else if(sel.has(k))b.classList.add('ko')});
+  $('#fb').innerHTML=good?'<div class="fb ok">¡Correcto!</div>':`<div class="fb ko">Incorrecto. Respuesta correcta: ${q.c.map(k=>L[k]).join(' y ')}.</div>`;
+  $('#act').innerHTML=`<button class="btn" id="nx">${i+1<order.length?'Siguiente pregunta':'Ver resultado'}</button>`;
+  const n=$('#nx');n.focus();n.onclick=()=>{i++;show()};prog();
+ }
+ ops.forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
+  if(!multi){sel.add(k);return answer()}
+  sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute('aria-pressed',sel.has(k));$('#chk').disabled=sel.size===0});
+ if(multi)$('#chk').onclick=answer;
+ scrollTo(0,0);$('main').scrollTop=0;
+}
+
+function end(){prog();$('#prog').style.width='100%';const p=Math.round(score/order.length*100);
+ app.innerHTML=`<h1>Resultado</h1><div class="big">${score} / ${order.length}</div><p class="mute">${p}% de aciertos${fails.length?'':'. ¡Sin ningún fallo!'}</p>
+ ${fails.length?`<h2>Preguntas falladas (${fails.length})</h2>${fails.map(f=>`<div class="card"><b>${f.q.p}</b><br><span style="color:var(--ok)">Correcta: ${f.q.c.map(k=>f.q.o[k]).join(' / ')}</span><br><span style="color:var(--bad)">Tu respuesta: ${f.sel.map(k=>f.q.o[k]).join(' / ')}</span></div>`).join('')}`:''}
+ <p><button class="btn" id="re">Repetir con otro orden</button></p>`;
+ $('#re').onclick=start;$('main').scrollTop=0}
+start();
+</script>
+</body>
+</html>
